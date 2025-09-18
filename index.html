@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Best Friend 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffe6f0, #f9f9ff);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #ff3399;
+      margin-bottom: 10px;
+      animation: fadeIn 2s ease-in;
+    }
+
+    .special-date {
+      font-size: 1.5em;
+      color: #ff66b2;
+      margin-bottom: 20px;
+      animation: fadeIn 2s ease-in;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin: 10px 20px;
+      max-width: 600px;
+      animation: fadeIn 3s ease-in;
+    }
+
+    .main-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: fadeIn 4s ease-in;
+    }
+
+    button {
+      padding: 15px 30px;
+      background-color: #ff3399;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    #musicBtn {
+      background: none;
+      border: none;
+      font-size: 1.8em;
+      cursor: pointer;
+      color: #ff3399;
+    }
+
+    #letter {
+      margin-top: 30px;
+      font-style: italic;
+      font-size: 1em;
+      display: none;
+      animation: fadeIn 2s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .photo-stack {
+      position: absolute;
+      top: 50%;
+      right: 5%;
+      transform: translateY(-50%);
+      display: none;
+      cursor: pointer;
+    }
+
+    .photo-stack img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: none;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="special-date">1 14 21 ❤️</div>
+
+  <h1>Hey Bestie 🌟</h1>
+  <p>
+    I know I messed up… I let my anger speak instead of my heart. But You're my one and only best friend. 💕
+  </p>
+
+  <!-- Buttons: Ek Choti Si Baat + Music Button -->
+  <div class="main-buttons">
+    <button onclick="showLetter()">👉 Ek Choti Si Baat...</button>
+    <button id="musicBtn" onclick="toggleMusic()" title="Play Music">🔇</button>
+  </div>
+
+  <div id="letter">
+    <p>
+      Har dosti mein kabhi na kabhi chhoti-moti misunderstandings ho jaati hain… <br>
+       asli dost wahi hote hain jo har baar ek-doosre ko maaf karke phir se smile kar lete hain.<br>
+        Tu woh insaan hai jiske bina main apna din complete soch hi nahi sakta.<br>
+          Jab tujhse baat na ho, toh sab kuch adhoora lagta hai — memes, songs aur woh chhoti-chhoti baatein bhi jo hum share karte the.
+          Haan, maanta hu uss time main gusse mein tha…<br>
+        par iska matlab yeh bilkul nahi ki main hamesha naraz rahunga.<br>
+      Dosti mere liye gusse se bahut upar hai. Aur sach bolun toh aaj bhi,<br>
+    aur hamesha ke liye, tu hi meri sabse special best friend hai. 💫<br><br>
+        Aur haan, agar smile karne ka koi competition hota na,<br>
+       toh tu bina try kiye hi first aati… isiliye hamesha haste rehna. 😄
+Teri har baat mere liye bahut special hai.<br>
+ Bas ek chance aur de de, sirf accha friend ban ke wohi bond dobara jeene ka. 🌷<br><br>
+
+Narazgi bhi tujhse ho jaati hai kabhi,<br>
+Par dil ki duniya tujh bin sooni lagti hai sabhi<br><br>
+
+Hansi teri hai meri roshni ka raaz,<br>
+Tere bina adhoora hai har andaaz<br><br>
+
+Best friend tu thi, hai, aur rahegi sada,<br>
+Teri muskaan se hi mera din ho jata hai naya🌷💫<br><br>
+
+    </p>
+  </div>
+
+  <!-- 📸 Photo Stack -->
+  <div class="photo-stack" id="photos" onclick="showNextPhoto()">
+    <img src="photo1.jpg" alt="photo1" id="photo1">
+    <img src="photo2.jpg" alt="photo2" id="photo2">
+    <img src="photo3.jpg" alt="photo3" id="photo3">
+    <img src="photo4.jpg" alt="photo4" id="photo4">
+  </div>
+
+  <!-- 🎵 Background Audio -->
+  <audio id="bgAudio" loop>
+    <source src="audio.mp3" type="audio/mpeg">+
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    let currentPhotoIndex = 0;
+    const photos = document.querySelectorAll('.photo-stack img');
+    const audio = document.getElementById("bgAudio");
+    const musicBtn = document.getElementById("musicBtn");
+
+    function showLetter() {
+      document.getElementById("letter").style.display = "block";
+      document.getElementById("photos").style.display = "block";
+    }
+
+    function showNextPhoto() {
+      if (currentPhotoIndex < photos.length) {
+        photos[currentPhotoIndex].style.display = 'block';
+        currentPhotoIndex++;
+      }
+    }
+
+    function toggleMusic() {
+      if (audio.paused) {
+        audio.play();
+        musicBtn.innerText = "🎵";
+      } else {
+        audio.pause();
+        musicBtn.innerText = "🔇";
+      }
+    }
+  </script>
+
+</body>
+</html>
